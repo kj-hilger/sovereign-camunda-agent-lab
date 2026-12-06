@@ -67,7 +67,7 @@ git clone https://github.com/kj-hilger/sovereign-camunda-agent-lab.git
 
 ## 🏗 Sovereign Foundation
 
-* Scripts to install tools for NVIDIA GPU Acceleration, K8s and Helm.
+* Scripts to install tools for NVIDIA GPU Acceleration (parts of NVIDIA GPU Operator), K8s and Helm.
 * **Latest update & test:2026/10/24**: with Jetson Linux (L4T)-Version: R36.5.2 (Revision 5.2) and JetPack 6.2.3 in mode MAXN SUPER.
 
 ### Bootstrap
@@ -88,7 +88,7 @@ Note: The bootstrap scripts have been validated on an active JetPack 6.x system.
 | 2    | Pre-Installation Checks                                                    | Verify Jetson hardware presence. **⚠Overwrites /opt/cni/bin/ ⚠**                                                                                                                                                                                                                |
 | 3    | Installing NVIDIA Container Runtime & Network Config (containerd, flannel) | CRI unblocking and preconfiguring CNI for a stable network; aligning container runtimes with system‑wide containerd + NVIDIA runtime. **⚠fix versions for cni-plugins v1.4.0 and flannel v1.9.0 ⚠**. The `unsupported config version: 4` error from `nvidia-ctk` can be ignored |
 | 4    | Installing K3s                                                             | None specific; standard K3s install using containerd endpoint. Adds k3s kubectl in user path.                                                                                                                                                                                     |
-| 5    | Enabling NVIDIA GPU Support in Kubernetes                                  | The Kubernetes resources for NVIDIA Device Plugin fail on Jetson due to PCI‑based affinity and memory management issues, thus patches and enhancements are needed.                                                                                                                |
+| 5    | Enabling NVIDIA GPU Support in Kubernetes                                  | The Kubernetes resources for NVIDIA Device Plugin, which is a part of NVIDIA GPU Operator, fail on Jetson due to PCI‑based affinity and memory management issues, thus patches and enhancements are needed.                                                                                                                |
 | 6    | Resource Optimization                                                      | Minimizing log overhead and saving unified memory.                                                                                                                                                                                                                                |
 | 7    | Installing Tools                                                           | yq for better output formats.                                                                                                                                                                                                                                                     |
 
